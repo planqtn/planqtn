@@ -193,6 +193,8 @@ The PCM can also be copied
 - as a LaTeX `array` (with the X and Z blocks separated by a vertical bar) for use in papers and notes
 - as a numpy array using the symplectic representation
 - as qdistRnd format
+- as Pauli strings (one stabilizer per line, using `I` for identity), ready
+  to paste into Custom LEGO and universal network dialogs
 
 In these example video snippets we'll walk you through some of these features.
 
