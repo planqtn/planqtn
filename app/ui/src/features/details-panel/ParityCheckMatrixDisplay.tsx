@@ -653,6 +653,17 @@ export const ParityCheckMatrixDisplay: React.FC<
     }
   };
 
+  const copyMatrixAsPauliStrings = async () => {
+    const pauliStrings = matrix
+      .map((row) => getPauliString(row).replace(/_/g, "I"))
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(pauliStrings);
+    } catch (error) {
+      setError("Failed to copy to clipboard: " + error);
+    }
+  };
+
   const copyMatrixAsLatex = () => {
     const n = matrix[0].length / 2; // Number of qubits
     // Column spec: n columns for the X block, a vertical bar, then n for the Z block.
@@ -810,6 +821,9 @@ export const ParityCheckMatrixDisplay: React.FC<
               </DropdownMenuItem>
               <DropdownMenuItem onClick={copyMatrixAsQdistrnd}>
                 Copy as qdistrnd
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={copyMatrixAsPauliStrings}>
+                Copy as Pauli strings
               </DropdownMenuItem>
               <DropdownMenuItem onClick={copyMatrixAsLatex}>
                 Copy as LaTeX array
